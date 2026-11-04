@@ -5,9 +5,9 @@ Uso: python3 -I render-event-doc.py config.json
 config.json:
 {
   "catalog_csv": "docs/tracking-plan.csv",          # colunas Event, Description, Context ("P0 · web · core"), Type, Conversion, Parameters
-  "details": ["scratch/core.json", "scratch/journey.json"],   # schema em event-entry.md
+  "details": ["scratch/core.json", "scratch/billing.json"],   # schema em event-entry.md
   "areas": [{"source": "web", "area": "core", "title": "Web · Autenticação", "catalog_path": "src/lib/analytics/catalog/core.ts"}],
-  "badges": {"GA4": {"user_signed_up": "sign_up"}, "Amplitude legado até 26/11": {"user_signed_up": "sign_up"}},
+  "badges": {"GA4": {"user_signed_up": "sign_up"}, "Alias até <data>": {"user_signed_up": "signup_done"}},
   "chunk_limit": 28000,                             # caracteres por pedaço (append); corta só entre eventos
   "intro_md": "docs/events/.source/intro.md",       # opcional: cabeçalho + parte geral (prosa escrita uma vez); {{resumo}} vira a tabela
   "out_dir": "scratch/doc"
@@ -57,7 +57,7 @@ def entry(row, prio, source):
     for label, mapping in cfg.get("badges", {}).items():
         if name in mapping:
             tags.append(f"{label}: `{mapping[name]}`")
-    if source != "web" and d.get("actor"):
+    if source == "server" and d.get("actor"):
         tags.append(f"ator: {clean(d['actor'])}")
     lines = [f"### `{name}`", "", " · ".join(tags), "", clean(row["Description"]), ""]
     lines.append(f"* **Quando dispara:** {clean(d.get('trigger'))}")
@@ -71,7 +71,7 @@ def entry(row, prio, source):
         lines.append("* **Propriedades:**")
         for pname, ptype, optional in plist:
             label = f"`{pname}`{' (opcional)' if optional else ''} · `{ptype}`"
-            lines.append(f"  * {label} — {meaning[pname]}" if meaning.get(pname) else f"  * {label}")
+            lines.append(f"  * {label}: {meaning[pname]}" if meaning.get(pname) else f"  * {label}")
     else:
         lines.append("* **Propriedades:** nenhuma além do contexto.")
     if d.get("notes"):

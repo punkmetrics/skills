@@ -7,10 +7,10 @@ MIT, no arquivo `LICENSE`.
 
 ## Marcas
 
-O nome PunkMetrics, o nome Atlas e a identidade visual da PunkMetrics
+O nome PunkMetrics, os nomes dos produtos da PunkMetrics e a identidade visual
 pertencem à PunkMetrics e **não** estão cobertos pela licença MIT.
 
-PostHog, Amplitude, Google Analytics, Google Tag Manager, Stripe, Supabase,
+PostHog, Amplitude, Mixpanel, Segment, Avo, Google Analytics, Google Tag Manager,
 Notion, Linear, Confluence, Google Docs e as demais ferramentas citadas são
 marcas dos respectivos donos. Aparecem só para identificar a ferramenta, sem
 sugerir parceria ou endosso.

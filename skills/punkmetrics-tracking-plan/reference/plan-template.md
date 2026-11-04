@@ -41,7 +41,7 @@ Em aberto (com recomendação) → tomadas (com data).
 
 ## Checklist antes de entregar
 
-- [ ] O passo 0 foi feito: o catálogo existente e a regra de nomes do Atlas foram consultados, ou registrei que não existem.
+- [ ] O passo 0 foi feito: o catálogo existente e a regra de nomes foram consultados, ou registrei que não existem.
 - [ ] Todo módulo do registro do app aparece, mesmo que como "sem evento, porque…".
 - [ ] Toda linha do catálogo tem ponto único e status.
 - [ ] Nenhuma prop de texto livre ou de dado pessoal.

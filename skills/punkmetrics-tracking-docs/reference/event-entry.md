@@ -7,19 +7,19 @@
 
 `P0` · web · **conversão** · GA4: `purchase`
 
-Tela de sucesso do checkout confirmou que a org já está no plano comprado. Uma vez por sessão de checkout da Stripe neste navegador.
+Tela de sucesso do checkout confirmou que a assinatura já está no plano comprado. Uma vez por sessão de checkout neste navegador.
 
-* **Quando dispara:** Sistema, na volta da Stripe para /checkout/success. Lê os entitlements a cada 2 s, até 15 vezes; sai quando o plano bate e o `session_id` ainda não contou. Se o webhook demora mais, não sai.
-* **Onde:** /checkout/success (volta da Stripe)
-* **Código:** `apps/web/src/pages/checkout-success.tsx` · `CheckoutSuccessPage` (poll)
+* **Quando dispara:** Sistema, na volta do provedor de pagamento para /checkout/success. Lê o estado da assinatura a cada 2 s, até 15 vezes; sai quando o plano bate e o `session_id` ainda não contou. Se o webhook demora mais, não sai.
+* **Onde:** /checkout/success (volta do provedor de pagamento)
+* **Código:** `src/pages/checkout-success.tsx` · `CheckoutSuccessPage` (poll)
 * **Propriedades:**
-  * `plan_id` · `string | null` — Id do plano atual da org, lido dos entitlements.
-  * `attempts` · `number` — Leituras até o plano aparecer (1 = já estava ativo).
+  * `plan_id` · `string | null`: Id do plano atual, lido da assinatura.
+  * `attempts` · `number`: Leituras até o plano aparecer (1 = já estava ativo).
 * **Notas:** A receita de verdade é `subscription_started`, no servidor. Em aba privada, a trava vale só enquanto a aba está aberta.
 ```
 
 **Regras da ficha:**
-- A primeira linha depois do título são os badges: prioridade, superfície, conversão, nome em outro destino e alias legado com prazo. No servidor, também o ator (pessoa ou org).
+- A primeira linha depois do título são os badges: prioridade, superfície, conversão, nome em outro destino e alias legado com prazo. No servidor, também o ator (pessoa ou conta).
 - A descrição é o JSDoc do catálogo, sem reescrever. Se o JSDoc estiver errado, corrija o catálogo e regenere.
 - "Quando dispara" diz quem dispara (usuário ou sistema), a condição, o que **não** dispara e os limites.
 - Cada propriedade traz o **significado** e os valores possíveis, não só o tipo. Um enum lista os valores com o que cada um quer dizer.
@@ -31,7 +31,7 @@ Tela de sucesso do checkout confirmou que a org já está no plano comprado. Uma
 {
   "checkout_completed": {
     "description": "o JSDoc, como está no catálogo",
-    "actor": "user | system | org (só no servidor)",
+    "actor": "user | system | account (só no servidor)",
     "trigger": "quem, quando, condição, o que não dispara",
     "where": "Caminho na interface (Tela › seção › botão) ou rota",
     "call_site": "caminho/do/arquivo.ts · função (ou permalink no SHA)",

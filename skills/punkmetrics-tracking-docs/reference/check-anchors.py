@@ -2,7 +2,7 @@
 
 Uso: python3 -I check-anchors.py parte-1.md [parte-2.md ...] anchors.json
 Com várias partes, conta sobre todas juntas (o título de um evento tem que estar em uma parte só).
-anchors.json: ["### `checkout_completed`", "| **Total** | **308** |", ...]
+anchors.json: ["### `checkout_completed`", "| **Total** | **120** |", ...]
 Sai com 1 e lista as âncoras com 0 ou 2+ ocorrências.
 """
 import json, sys

@@ -10,7 +10,7 @@
     {
       "name": "punkmetrics",
       "source": "./",
-      "description": "Plano de eventos e arquitetura de tracking, implementação com o Atlas e documentação do catálogo de eventos.",
+      "description": "Plano de eventos e arquitetura de tracking, implementação com testes que provam a contagem e documentação do catálogo de eventos.",
       "author": {
         "name": "PunkMetrics",
         "url": "https://punkmetrics.com"
@@ -18,7 +18,7 @@
       "homepage": "https://github.com/punkmetrics/skills",
       "repository": "https://github.com/punkmetrics/skills",
       "license": "MIT",
-      "keywords": ["analytics", "tracking-plan", "event-taxonomy", "atlas", "punkmetrics"],
+      "keywords": ["analytics", "tracking-plan", "event-taxonomy", "punkmetrics"],
       "category": "productivity"
     }
   ]

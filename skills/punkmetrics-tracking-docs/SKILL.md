@@ -1,6 +1,6 @@
 ---
 name: punkmetrics-tracking-docs
-description: Use when documenting an analytics event catalog, tracking plan or data contract outside the code — a Markdown file in the repo, Google Docs, Notion, Linear, Confluence or a similar tool — when a team asks for "the complete documentation of every event", when a reference doc is too large for the destination, or when an existing event reference must be updated after the catalog changes.
+description: Use when documenting an analytics event catalog, tracking plan or data contract outside the code (a Markdown file in the repo, Google Docs, Notion, Linear, Confluence or a similar tool), when a team asks for "the complete documentation of every event", when a reference doc is too large for the destination, or when an existing event reference must be updated after the catalog changes.
 ---
 
 # Documentar o catálogo de eventos (método PunkMetrics, agnóstico de ferramenta)
@@ -24,7 +24,7 @@ O destino muda pouca coisa: a forma de publicar e o limite de tamanho. O conteú
 
 **Quando não usar:**
 - Desenhar o plano: `punkmetrics-tracking-plan`.
-- Gravar eventos no Atlas: `punkmetrics-tracking-implementation`. O Atlas guarda a descrição no próprio evento e não precisa deste skill.
+- Gravar eventos numa ferramenta de catálogo: `punkmetrics-tracking-implementation`.
 
 ## Estrutura do documento
 
@@ -39,9 +39,9 @@ O destino muda pouca coisa: a forma de publicar e o limite de tamanho. O conteú
 
 **3. Parte geral:**
 - como ler cada evento (a legenda);
-- como os eventos saem (destinos, ambientes, flag por org);
+- como os eventos saem (destinos, ambientes, consentimento e opt-out);
 - o contexto anexado a todo evento;
-- os nomes por destino (GA4);
+- os nomes por destino (o mapa para o GA4, por exemplo);
 - os aliases legados, com prazo;
 - como os eventos de servidor saem;
 - as conversões e a fonte da receita;
@@ -49,7 +49,7 @@ O destino muda pouca coisa: a forma de publicar e o limite de tamanho. O conteú
 - como adicionar ou mudar um evento.
 
 **4. Uma seção por área**, com cada evento no modelo de `reference/event-entry.md`:
-- badges: prioridade, superfície, conversão, nome no GA4 e alias;
+- badges: prioridade, superfície, conversão, nome em outro destino e alias;
 - descrição (o JSDoc);
 - quando dispara;
 - onde;
@@ -59,7 +59,7 @@ O destino muda pouca coisa: a forma de publicar e o limite de tamanho. O conteú
 
 ## Produzir
 
-1. **Extraia o catálogo** para dados. O gerador lê o CSV no formato do tracking plan do Atlas (Event, Description, Context, Type, Conversion, Parameters). Outro formato é convertido para ele antes. Registre o **commit SHA** da fonte: a branch anda, e o SHA permite diff depois.
+1. **Extraia o catálogo** para dados. O gerador lê o CSV do tracking plan, com as colunas Event, Description, Context, Type, Conversion e Parameters (formato em `punkmetrics-tracking-implementation/reference/catalog-sync.md`). Outro formato, como um export de planilha ou de ferramenta, é convertido para ele antes. Registre o **commit SHA** da fonte: a branch anda, e o SHA permite diff depois. Se a fonte é uma ferramenta, guarde o export e a data dele no lugar do SHA.
 2. **Detalhe cada evento lendo o código.** Use um subagente por área (área grande vira duas), com o schema JSON fixo de `reference/event-entry.md`. Cada um devolve só JSON e não inventa: lacuna vira `"notes": "não encontrado"`.
    - **Confira o que voltou por script:** o `call_site` contém `track("<evento>"` e os nomes das props batem com o catálogo.
    - **No campo Código:** use `arquivo` + função, ou um permalink no SHA. Número de linha solto envelhece a cada commit.
@@ -93,7 +93,7 @@ O destino muda pouca coisa: a forma de publicar e o limite de tamanho. O conteú
 0. **Descubra o que mudou:** `git diff <sha da doc>..HEAD -- <catálogo>`.
    - Detalhe de novo só os eventos novos ou alterados.
    - Junte o resultado nos JSONs guardados e renderize tudo, para as contagens virem do script.
-   - Prop renomeada se busca pelo **nome da prop**, não só pelo do evento. A ficha ganha nas notas "até <data> se chamava `x`". No GA4, a dimensão com o nome antigo continua com o histórico.
+   - Prop renomeada se busca pelo **nome da prop**, não só pelo do evento. A ficha ganha nas notas "até <data> se chamava `x`". Em ferramentas com dimensão personalizada, como o GA4, a dimensão com o nome antigo continua com o histórico.
 1. Busque o conteúdo atual. Ele é a base, e não a cópia local. A ferramenta pode devolver o markdown diferente do que você mandou (títulos, código): monte as âncoras sobre o texto que ela devolveu.
 2. Para cada mudança, escolha uma âncora (um título `### \`evento\`` até o próximo título, ou uma frase) e **confira por script que ela aparece exatamente uma vez** (`python3 -I <dir do skill>/reference/check-anchors.py atual.md anchors.json`).
 3. Troque a ficha inteira do evento (um replace de intervalo, de título a título). Insira o evento novo logo depois do vizinho.

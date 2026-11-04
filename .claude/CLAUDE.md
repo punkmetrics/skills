@@ -14,7 +14,7 @@ Repositório **público** (`github.com/punkmetrics/skills`) com os Agent Skills 
    - nenhum id interno, nome de cliente, link privado (Linear, Notion), caminho da máquina ou chave;
    - rode `gitleaks dir .`.
 
-   Exemplo vem do Atlas ou é genérico, nunca de um cliente.
+   Os skills são agnósticos: método, processo, arquitetura e nomenclatura, sem comando, modelo de dados ou exemplo próprio de um produto, nem mesmo da PunkMetrics. Exemplo é genérico, nunca de um cliente.
 6. **Publique:** commit e push na `main`, só quando o usuário pedir. Depois, `claude plugin marketplace update punkmetrics-skills` nesta máquina.
 
 ## Formato
