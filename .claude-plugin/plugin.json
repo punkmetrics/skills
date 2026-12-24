@@ -1,6 +1,6 @@
 {
   "name": "punkmetrics",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Skills do método PunkMetrics para produto, analytics e growth: plano de eventos e arquitetura de tracking, implementação com testes que provam a contagem e documentação do catálogo de eventos.",
   "author": {
     "name": "PunkMetrics",

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-24)
+
+- `punkmetrics-tracking-docs`: o texto diz que o limite de tamanho é o da ferramenta de destino, e um comentário em `check-anchors.py` avisa que o script só lê.
+
 ## 0.2.0 (2026-11-04)
 
 Os três skills ficam agnósticos: só método, processo, arquitetura e nomenclatura, para qualquer produto e qualquer ferramenta.

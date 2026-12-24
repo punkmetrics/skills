@@ -7,6 +7,7 @@ Sai com 1 e lista as âncoras com 0 ou 2+ ocorrências.
 """
 import json, sys
 
+# Só lê os arquivos e conta: nada é gravado.
 text = "\n".join(open(path, encoding="utf-8").read() for path in sys.argv[1:-1])
 anchors = json.load(open(sys.argv[-1], encoding="utf-8"))
 bad = [(a, text.count(a)) for a in anchors if text.count(a) != 1]
