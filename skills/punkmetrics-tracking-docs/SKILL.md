@@ -19,7 +19,7 @@ O destino muda pouca coisa: a forma de publicar e o limite de tamanho. O conteú
 
 - Pedido de "documentação completa dos eventos" (Linear, Notion, Confluence, Google Docs ou `.md`).
 - Catálogo mudou e a referência precisa acompanhar.
-- Documento grande demais para a ferramenta.
+- Documento grande demais para a ferramenta de destino.
 - **Publicar um documento pronto** (o plano de eventos, por exemplo): pule "Produzir" e use só "Publicar" e "Atualizar".
 
 **Quando não usar:**
